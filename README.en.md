@@ -19,9 +19,11 @@
 > These changes are also offered to the original project. Once they are merged there, you
 > won't need this fork.
 >
-> **Before you use it:** there are no installers here, so follow "Build a local binary" below.
-> The Releases link below and the in-app update check both point to the original, so
-> installing from there replaces this version.
+> **Download:** [Releases of this modified version](https://github.com/wuguofish/bookMDViewer/releases)
+>
+> **Before you use it:** this is the same app as the original, so installing it replaces the
+> original. The Releases link below and the in-app update check both point to the original,
+> so installing from there switches you back.
 
 A **lightweight, fully-local Markdown viewer & editor** for Windows, macOS and
 Linux. Built with **Tauri v2**, it uses the operating system's built-in WebView
