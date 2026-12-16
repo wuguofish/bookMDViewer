@@ -1221,7 +1221,7 @@ async function renderFiles(dir: string | null): Promise<void> {
   filesPanel.appendChild(pathInput);
 
   filesPanel.appendChild(
-    fileRow("新增檔案…", "➕", () => showNewFileModal(listing.dir, listing.entries)),
+    fileRow("新增檔案…", "➕", () => showNewFileModal(listing.dir)),
   );
 
   if (listing.parent) {
@@ -1356,16 +1356,14 @@ const newFileModal = document.getElementById("newfile-modal") as HTMLElement;
 const newFileDirEl = document.getElementById("newfile-dir") as HTMLElement;
 const newFileInput = document.getElementById("newfile-input") as HTMLInputElement;
 let newFileDir: string | null = null;
-let newFileEntries: DirEntry[] = [];
 
 function joinPath(dir: string, name: string): string {
   const sep = dir.includes("\\") ? "\\" : "/";
   return dir.endsWith(sep) ? `${dir}${name}` : `${dir}${sep}${name}`;
 }
 
-function showNewFileModal(dir: string, entries: DirEntry[]): void {
+function showNewFileModal(dir: string): void {
   newFileDir = dir;
-  newFileEntries = entries;
   newFileDirEl.textContent = dir;
   newFileInput.value = "untitled.md";
   newFileModal.hidden = false;
@@ -1388,20 +1386,18 @@ async function confirmNewFile(): Promise<void> {
     toast("檔名不能包含路徑符號");
     return;
   }
-  if (!/\.[^.]+$/.test(name)) name += ".md";
-  if (
-    newFileEntries.some(
-      (e) => !e.is_dir && e.name.toLowerCase() === name.toLowerCase(),
-    )
-  ) {
-    toast(`「${name}」已存在，換個檔名吧`);
-    return;
-  }
+  // The file panel only lists Markdown files.
+  if (!/\.(md|markdown)$/i.test(name)) name += ".md";
   const dir = newFileDir;
   const full = joinPath(dir, name);
   try {
-    await invoke("write_md", { path: full, content: "" });
+    await invoke("create_md", { path: full });
     hideNewFileModal();
+    if (dirty) {
+      await renderFiles(dir);
+      switchToFile(full); // asks about unsaved changes; already in edit mode
+      return;
+    }
     await openFile(full);
     setEditMode(true);
   } catch (e) {
@@ -1417,6 +1413,7 @@ async function confirmNewFile(): Promise<void> {
   hideNewFileModal,
 );
 newFileInput.addEventListener("keydown", (ev) => {
+  if (ev.isComposing) return; // Enter/Esc belong to the input method
   if (ev.key === "Enter") {
     ev.preventDefault();
     void confirmNewFile();
