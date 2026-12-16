@@ -2,6 +2,23 @@
 
 **繁體中文** | [English](README.en.md)
 
+> ### 這是修改版
+>
+> 原作者是 [craig7351](https://github.com/craig7351),原版在
+> [craig7351/bookMDViewer](https://github.com/craig7351/bookMDViewer),採 MIT 授權。
+> 這個 fork 以原版 1.3.0 為基礎,差異如下:
+>
+> - **新增檔案** —— 檔案面板最上方多一個「新增檔案…」,在目前的資料夾建立 Markdown 檔並直接開始編輯。
+>   同名檔案已存在時不會覆蓋,有未存檔的內容會先詢問
+> - **新圖示** —— 像素風的書本,取代 Tauri 的預設圖示
+> - **開發工具更新** —— Vite 升到 6.4.6,修補
+>   [CVE-2026-140097](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)(只影響開發環境)
+>
+> 這些修改也會提給原版,原版收錄後就不需要用這個 fork。
+>
+> **使用前請留意:** 這裡沒有提供安裝檔,請照下方「在本機建置執行檔」自行建置。
+> 下方的 Releases 連結和程式內的「檢查更新」都指向原版,從那裡下載安裝會換回原版。
+
 一款**輕量、完全本機**的 Markdown 檢視器與編輯器,支援 Windows、macOS 與 Linux。
 以 **Tauri v2** 打造,使用作業系統內建的 WebView(Windows 用 WebView2、macOS 用
 WKWebView、Linux 用 WebKitGTK),而非內嵌整個 Chromium —— 因此 Windows 執行檔僅

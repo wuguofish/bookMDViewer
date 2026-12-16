@@ -2,6 +2,27 @@
 
 [繁體中文](README.md) | **English**
 
+> ### This is a modified version
+>
+> The original is [craig7351/bookMDViewer](https://github.com/craig7351/bookMDViewer)
+> by [craig7351](https://github.com/craig7351), released under the MIT License.
+> This fork is based on version 1.3.0 and differs as follows:
+>
+> - **New file** — a "新增檔案…" row at the top of the file panel creates a Markdown file in
+>   the current folder and opens it for editing. It never overwrites an existing file, and
+>   asks first if you have unsaved changes
+> - **New icon** — a pixel-art book instead of the default Tauri icon
+> - **Tooling update** — Vite 6.4.6, which fixes
+>   [CVE-2026-140097](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)
+>   (development only)
+>
+> These changes are also offered to the original project. Once they are merged there, you
+> won't need this fork.
+>
+> **Before you use it:** there are no installers here, so follow "Build a local binary" below.
+> The Releases link below and the in-app update check both point to the original, so
+> installing from there replaces this version.
+
 A **lightweight, fully-local Markdown viewer & editor** for Windows, macOS and
 Linux. Built with **Tauri v2**, it uses the operating system's built-in WebView
 (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux) instead of bundling
